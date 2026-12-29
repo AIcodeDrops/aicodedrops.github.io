@@ -17,7 +17,7 @@
   <header class="wrap">
     <a class="brand" href="#top"><img src="drop.png" alt="">AiCodeDrops</a>
     <nav aria-label="Main">
-      <a href="#project">Projects</a>
+      <a href="#forest">Forest</a>
       <a href="#about">About</a>
       <a class="github" href="https://github.com/AiCodeDrops">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
@@ -27,7 +27,7 @@
       <div class="intro">
         <h1 id="headline">One code drop<br>at a <em>time.</em></h1>
         <p>I build small tools that help developers compare AI models, automate research and make sense of the numbers.</p>
-        <a class="button" href="#project">Explore my work <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#forest">Explore the forest <span aria-hidden="true">↓</span></a>
       </div>
       <div class="water" aria-hidden="true">
         <div class="pool"><i></i><i></i><i></i></div>
@@ -58,6 +58,64 @@
           <summary>Where do the numbers come from?</summary>
           <p>Pip checks the <a href="https://openrouter.ai/api/v1/models">OpenRouter catalog</a> and <a href="https://github.com/vectara/hallucination-leaderboard">Vectara’s document summarization benchmark</a> on launch. It joins exact model IDs and keeps the last valid snapshot if a source is unavailable. The benchmark measures performance on document summaries. Test your shortlist on your own workload.</p>
         </details>
+      </div>
+    </section>
+    <section id="forest" aria-labelledby="forest-title">
+      <h2 class="label" id="forest-title">The AiCodeDrops Forest</h2>
+      <div class="forest-clearing">
+        <p>Meet the animals behind the tools. Choose an animal to see what it’s building.</p>
+        <div class="forest-trail">
+        <details class="forest-stop forest-stop-live" name="forest-trail" open>
+          <summary><span class="forest-animal"><img src="pip.png" alt=""> Pip the Wolf</span><span class="forest-status">Available now</span></summary>
+          <div class="forest-description">
+            <h3>Pip Model Scout</h3>
+            <p>Compare language models, inspect their sources and export a shortlist.</p>
+            <a href="pip-model-scout.html">Try Pip Model Scout →</a>
+          </div>
+        </details>
+        <details class="forest-stop" name="forest-trail">
+          <summary><span class="forest-animal"><span aria-hidden="true">🦊</span> The Fox</span><span class="forest-status">Coming soon</span></summary>
+          <div class="forest-description">
+            <h3>Fox Token Counter</h3>
+            <p>Estimate token usage and the cost of AI requests.</p>
+          </div>
+        </details>
+        <details class="forest-stop" name="forest-trail">
+          <summary><span class="forest-animal"><span aria-hidden="true">🦉</span> The Owl</span><span class="forest-status">Coming soon</span></summary>
+          <div class="forest-description">
+            <h3>Owl Code Review</h3>
+            <p>Spot code quality issues and see what to improve.</p>
+          </div>
+        </details>
+        <details class="forest-stop" name="forest-trail">
+          <summary><span class="forest-animal"><span aria-hidden="true">🐿️</span> The Squirrel</span><span class="forest-status">Coming soon</span></summary>
+          <div class="forest-description">
+            <h3>Squirrel Prompt Vault</h3>
+            <p>Save, tag and find reusable prompts.</p>
+          </div>
+        </details>
+        <details class="forest-stop" name="forest-trail">
+          <summary><span class="forest-animal"><span aria-hidden="true">🦫</span> The Beaver</span><span class="forest-status">Coming soon</span></summary>
+          <div class="forest-description">
+            <h3>Beaver JSON Tools</h3>
+            <p>Validate, compare and transform JSON.</p>
+          </div>
+        </details>
+        <details class="forest-stop" name="forest-trail">
+          <summary><span class="forest-animal"><span aria-hidden="true">🦔</span> The Hedgehog</span><span class="forest-status">Coming soon</span></summary>
+          <div class="forest-description">
+            <h3>Hedgehog API Tester</h3>
+            <p>Send API requests and inspect the responses.</p>
+          </div>
+        </details>
+        <details class="forest-stop" name="forest-trail">
+          <summary><span class="forest-animal"><span aria-hidden="true">🦝</span> The Raccoon</span><span class="forest-status">Coming soon</span></summary>
+          <div class="forest-description">
+            <h3>Raccoon Log Explorer</h3>
+            <p>Filter logs and investigate recurring errors.</p>
+          </div>
+        </details>
+        </div>
       </div>
     </section>
     <section id="about">

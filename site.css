@@ -71,3 +71,35 @@ footer {padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;gap:
   nav a:first-child {display:none}
   .links {gap:15px}
 }
+
+.forest-clearing {
+  padding: clamp(18px, 4vw, 44px);
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 42% 0%, #43674a, transparent 70%), #173730;
+  color: #fff9e8;
+}
+#forest {margin-bottom: 60px; scroll-margin-top: 20px}
+.forest-trail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 24px;
+}
+.forest-stop {
+  background: #f7f2e4;
+  color: #203d32;
+  border: 1px solid #d5dac5;
+  border-radius: 16px;
+  padding: 0 16px;
+}
+.forest-stop-live {background: #ffe5a7}
+.forest-stop summary {padding: 14px 0}
+.forest-animal {display: inline-flex; align-items: center; gap: 8px; vertical-align: middle}
+.forest-animal span {font-size: 24px}
+.forest-animal img {width: 32px; height: 32px; object-fit: cover; border-radius: 50%}
+.forest-status {display: block; font-size: 12px; color: #40564c}
+.forest-description {padding-bottom: 16px}
+.forest-description h3 {font: 600 18px/1.35 Arial, sans-serif; letter-spacing: normal}
+.forest-description p {font-size: 15px; margin: 6px 0 10px}
+.forest-description a {font-weight: 700}
