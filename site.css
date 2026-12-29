@@ -122,17 +122,9 @@ footer {padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;gap:
 .forest-stop[open] .forest-animal img {animation: pip-nod .48s ease both}
 .forest-stop[open] .fox-portrait {animation: fox-trot .56s ease both}
 .forest-stop[open] .owl-portrait {animation: owl-swoop .62s ease both}
-.forest-stop[open] .squirrel-portrait {animation: squirrel-hop .55s ease both}
-.forest-stop[open] .beaver-portrait {animation: beaver-thump .46s ease both}
-.forest-stop[open] .hedgehog-portrait {animation: hedgehog-curl .58s ease both}
-.forest-stop[open] .raccoon-portrait {animation: raccoon-peek .6s ease both}
 @keyframes pip-nod {40% {transform: rotate(7deg) translateY(3px)} 70% {transform: rotate(-3deg)}}
 @keyframes fox-trot {25% {transform: translate(4px,-4px) rotate(4deg)} 65% {transform: translate(8px,-3px) rotate(-4deg)}}
 @keyframes owl-swoop {40% {transform: translateY(-13px) rotate(-9deg) scaleX(1.05)} 72% {transform: translateY(-6px) rotate(5deg)}}
-@keyframes squirrel-hop {44% {transform: translateY(-15px) rotate(-5deg)} 78% {transform: scale(1.07,.93)}}
-@keyframes beaver-thump {38% {transform: rotate(-7deg)} 65% {transform: rotate(4deg) scale(1.05,.94)}}
-@keyframes hedgehog-curl {45% {transform: scale(.78,.72) rotate(-14deg)} 75% {transform: scale(1.05,1.04)}}
-@keyframes raccoon-peek {36% {transform: translateY(8px) rotate(-9deg) scale(.93)} 72% {transform: translateY(-3px) rotate(8deg)}}
 @media (prefers-reduced-motion: reduce) {
   .forest-stop[open] .forest-animal > * {animation: none}
 }
@@ -174,4 +166,41 @@ footer {padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;gap:
 @keyframes pip-bite {
   0%, 30%, 59%, 83%, 100% {background-position-y: 0%}
   19%, 47%, 72% {background-position-y: 33.333333%}
+}
+
+.forest-animal :is(.squirrel-portrait, .beaver-portrait, .hedgehog-portrait, .raccoon-portrait) {
+  background: #f7f2e4 url(forest-poses.png) 0% var(--pose-row, 0%) / 400% 400% no-repeat;
+}
+.beaver-portrait {--pose-row: 33.333333%}
+.hedgehog-portrait {--pose-row: 66.666667%}
+.raccoon-portrait {--pose-row: 100%}
+@media (prefers-reduced-motion: no-preference) {
+  .forest-stop[open] .squirrel-portrait {animation: squirrel-leap 720ms steps(1, end)}
+  .forest-stop[open] .beaver-portrait {animation: beaver-tail-slap 800ms steps(1, end)}
+  .forest-stop[open] .hedgehog-portrait {animation: hedgehog-ball 1.1s steps(1, end)}
+  .forest-stop[open] .raccoon-portrait {animation: raccoon-hide 1.25s steps(1, end)}
+}
+@keyframes squirrel-leap {
+  0%, 100% {background-position-x: 0%}
+  17% {background-position-x: 33.333333%}
+  34% {background-position-x: 66.666667%}
+  65% {background-position-x: 100%}
+}
+@keyframes beaver-tail-slap {
+  0%, 100% {background-position-x: 0%}
+  23% {background-position-x: 33.333333%}
+  56% {background-position-x: 66.666667%}
+  76% {background-position-x: 100%}
+}
+@keyframes hedgehog-ball {
+  0%, 100% {background-position-x: 0%}
+  19%, 71% {background-position-x: 33.333333%}
+  36% {background-position-x: 66.666667%}
+  84% {background-position-x: 100%}
+}
+@keyframes raccoon-hide {
+  0%, 100% {background-position-x: 0%}
+  15%, 65% {background-position-x: 33.333333%}
+  32% {background-position-x: 66.666667%}
+  79% {background-position-x: 100%}
 }
