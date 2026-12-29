@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AiCodeDrops — One code drop at a time</title>
+  <meta name="author" content="AiCodeDrops">
+  <meta name="description" content="Small tools for developers working with AI. Explore Pip Model Scout to compare model cutoffs, context windows and hallucination rates.">
+  <meta property="og:title" content="AiCodeDrops — One code drop at a time">
+  <meta property="og:description" content="Explore Pip Model Scout and shortlist language models for your next project.">
+  <meta property="og:image" content="https://aicodedrops.github.io/drop.png">
+  <meta property="og:url" content="https://aicodedrops.github.io/">
+  <link rel="icon" href="drop.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="drop.png" alt="">AiCodeDrops</a>
+    <nav aria-label="Main">
+      <a href="#project">Projects</a>
+      <a href="#about">About</a>
+      <a class="github" href="https://github.com/AiCodeDrops">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">One code drop<br>at a <em>time.</em></h1>
+        <p>I build small tools that help developers compare AI models, automate research and make sense of the numbers.</p>
+        <a class="button" href="#project">Explore my work <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="water" aria-hidden="true">
+        <div class="pool"><i></i><i></i><i></i></div>
+        <img class="drop" src="drop.png" alt="" fetchpriority="high">
+      </div>
+      <button id="motion" type="button" hidden>Pause animation</button>
+    </section>
+    <section id="project" aria-labelledby="featured">
+      <h2 class="label" id="featured">Featured project</h2>
+      <article>
+        <div class="copy">
+          <h3>Pip Model Scout</h3>
+          <p>Which language models deserve a spot in your next benchmark? Follow Pip’s woodland trails to compare knowledge cutoffs, context windows and hallucination rates.</p>
+          <p class="note">Data from OpenRouter and Vectara · No API key required</p>
+          <div class="links">
+            <a class="button" href="pip-model-scout.html">Open Pip <span aria-hidden="true">→</span></a>
+            <a href="#guide">How it works ↓</a>
+          </div>
+        </div>
+        <img class="pip" src="pip.png" alt="Pip the wolf rolling up his sleeves at his desk.">
+      </article>
+      <div id="guide">
+        <details>
+          <summary>How do I build a shortlist?</summary>
+          <p>Start with the context window your documents need. Search for a model, then check its hallucination rate alongside its response rate. Select an animal to see its measurements and export the filtered rankings as JSON for your own tests.</p>
+        </details>
+        <details>
+          <summary>Where do the numbers come from?</summary>
+          <p>Pip checks the <a href="https://openrouter.ai/api/v1/models">OpenRouter catalog</a> and <a href="https://github.com/vectara/hallucination-leaderboard">Vectara’s document summarization benchmark</a> on launch. It joins exact model IDs and keeps the last valid snapshot if a source is unavailable. The benchmark measures performance on document summaries. Test your shortlist on your own workload.</p>
+        </details>
+      </div>
+    </section>
+    <section id="about">
+      <h2 class="label">About AiCodeDrops</h2>
+      <p>My projects usually start with a task I’ve done one too many times. Pip began with a familiar one: opening tab after tab to compare AI models. The wolf came along to make the numbers easier to explore.</p>
+    </section>
+  </main>
+  <footer class="wrap"><span>💧 One code drop at a time</span><a href="https://github.com/AiCodeDrops">AiCodeDrops on GitHub ↗</a></footer>
+  <script>
+    const motion = document.getElementById('motion');
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    function setMotion(enabled) {
+      document.body.classList.toggle('moving', enabled);
+      motion.textContent = enabled ? 'Pause animation' : 'Play animation';
+    }
+    motion.hidden = false;
+    motion.onclick = () => setMotion(!document.body.classList.contains('moving'));
+    preference.onchange = () => setMotion(!preference.matches);
+    setMotion(!preference.matches);
+    document.querySelector('a[href="#guide"]').onclick = () => {
+      document.querySelector('details').open = true;
+    };
+  </script>
+</body>
+</html>

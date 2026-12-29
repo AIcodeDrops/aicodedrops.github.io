@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pip Model Scout</title>
+    <meta name="author" content="AiCodeDrops" />
+    <meta
+      name="description"
+      content="Compare AI model knowledge cutoffs, context windows and document summarization benchmarks with Pip’s animated forest trails."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header><strong>Pip Model Scout</strong><span class="small">Shortlist LLMs before you benchmark.</span></header>
+      <div class="hero">
+        <div
+          id="scene"
+          class="scene"
+          role="group"
+          aria-label="Pip takes a bite of his carrot. When he turns around, the rabbit and squirrel duck below the windowsill."
+        >
+          <button
+            id="askPip"
+            aria-haspopup="dialog"
+            aria-controls="guide"
+            aria-label="Ask Pip how to use the dashboard"
+          >
+            <span>Ask Pip</span>
+          </button>
+        </div>
+        <div class="caption">
+          “Hmm… I could have sworn someone was watching me.”
+          <button id="sceneToggle" aria-controls="scene">Play</button>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <button data-page="live" aria-pressed="true">
+          <span class="critter" style="background-position: 0 0"></span>Rankings &amp; trails
+        </button>
+        <button data-page="sources" aria-pressed="false">
+          <span class="critter" style="background-position: 66.6667% 100%"></span>Data sources
+        </button>
+        <button data-page="ranking" aria-pressed="false">
+          <span aria-hidden="true" class="critter" style="background-position: 100% 100%"></span>
+          Local models
+        </button>
+        <button data-page="quiz" aria-pressed="false">
+          <span
+            aria-hidden="true"
+            class="critter"
+            style="background-position: 33.333333333333336% 0%"
+          ></span>
+          Owl quiz
+        </button>
+        <button id="add">＋ Add model</button>
+      </nav>
+      <div id="message" role="status"></div>
+      <section id="live">
+        <div class="toolbar">
+          <h1>Pip’s model rankings</h1>
+          <button id="liveRefresh">Refresh</button>
+        </div>
+        <div class="actions">
+          <select id="metric" aria-label="Rank models by">
+            <option value="errorRate">Lowest hallucination rate</option>
+            <option value="consistency">Factual consistency</option>
+            <option value="answer">Response rate</option>
+            <option value="age">Latest knowledge cutoff</option>
+            <option value="context">Largest context window</option>
+          </select>
+          <input
+            type="search"
+            id="query"
+            placeholder="Provider or model"
+            aria-label="Filter rankings"
+          />
+          <select id="visual" aria-label="Chart">
+            <option value="tracks">Animated trails</option>
+            <option value="30d">Cutoff age · Last 30 days</option>
+            <option value="monthly">Cutoff age · Last 12 months</option>
+            <option value="yearly">Cutoff age · Since 2021</option>
+            <option value="cross">Cutoff age vs. hallucinations</option>
+            <option value="table">Table only</option>
+          </select>
+        </div>
+        <p class="small" id="origin" role="status"></p>
+        <div id="drawing" class="panel">
+          <p id="hint"></p>
+          <div class="scroll">
+            <svg id="plot" viewBox="0 0 920 420" aria-label="Ranked model trails"></svg>
+          </div>
+          <output id="readout"></output>
+        </div>
+        <div class="toolbar pager">
+          <button id="back">Previous</button><span id="count" class="small"></span
+          ><button id="more">Next</button>
+        </div>
+        <div class="scroll">
+          <table id="published">
+            <thead>
+              <tr id="columns"></tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+        </div>
+        <footer>
+          <span>A dash means no measurement was published for this exact model ID.</span
+          ><button id="download">Export rankings</button>
+        </footer>
+      </section>
+      <section id="sources" hidden>
+        <div class="toolbar">
+          <h1>Pip’s data sources</h1>
+          <button id="refresh" class="primary">Refresh sources</button>
+        </div>
+        <div class="feeds">
+          <div class="panel">
+            <a href="https://openrouter.ai/api/v1/models" target="_blank" rel="noopener"
+              >OpenRouter ↗</a
+            >
+            <p>Knowledge cutoff and context window</p>
+            <div id="openrouterStatus" role="status"></div>
+          </div>
+          <div class="panel">
+            <a
+              href="https://github.com/vectara/hallucination-leaderboard"
+              target="_blank"
+              rel="noopener"
+              >Vectara · HHEM ↗</a
+            >
+            <p>Hallucinations in document summaries</p>
+            <div id="vectaraStatus" role="status"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <select id="feed" aria-label="Source">
+            <option value="openrouter">OpenRouter catalog</option>
+            <option value="vectara">Vectara benchmark</option>
+          </select>
+          <input
+            type="search"
+            id="searchFeed"
+            placeholder="Provider or model"
+            aria-label="Filter by provider or model"
+          />
+          <select id="sourceSort" aria-label="Sort measurements"></select>
+        </div>
+        <p id="coverage" class="small"></p>
+        <div class="scroll feedTable">
+          <table>
+            <thead>
+              <tr id="feedHead"></tr>
+            </thead>
+            <tbody id="feedBody"></tbody>
+          </table>
+        </div>
+        <p class="small">
+          Collection time tells you when Pip checked the source. Missing dates stay unknown. Local
+          edits only affect your own model list.
+        </p>
+      </section>
+      <section hidden id="ranking" aria-labelledby="localTitle">
+        <div class="toolbar">
+          <div>
+            <span class="small" id="status" role="status"></span>
+            <h1 id="localTitle">Local models · estimates</h1>
+          </div>
+          <select id="sort" aria-label="Sort order">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name A–Z</option>
+            <option value="mau">Monthly users</option>
+            <option value="api">API adoption</option>
+            <option value="fastest">Shortest update cycle</option>
+            <option value="composite">Composite score</option>
+          </select>
+        </div>
+
+        <div class="scroll" tabindex="0" aria-label="Model table">
+          <table aria-labelledby="localTitle">
+            <thead>
+              <tr>
+                <th>Record</th>
+                <th>Rank</th>
+                <th>Model</th>
+                <th>Knowledge cutoff</th>
+                <th>Cutoff age</th>
+                <th>Monthly users</th>
+                <th>API</th>
+                <th>Cycle</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <footer>
+          Local estimates · A red drop marks cutoffs older than 550 days
+          <button id="export">Export JSON</button>
+        </footer>
+      </section>
+      <section class="panel" id="quiz" hidden>
+        <div class="toolbar">
+          <strong
+            ><span
+              aria-hidden="true"
+              class="critter"
+              style="background-position: 33.333333333333336% 0%"
+            ></span>
+            The owl’s challenge</strong
+          ><span id="score" class="small"></span>
+        </div>
+        <h2 id="question"></h2>
+        <div class="actions">
+          <button data-answer="gpt">Model alone</button>
+          <button data-answer="rag">Retrieve a source (RAG)</button>
+        </div>
+        <p id="feedback" aria-live="polite"></p>
+        <button class="primary" id="next" hidden>Next question</button>
+      </section>
+    </main>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">
+        <span class="critter" style="background-position: 100% 100%" aria-hidden="true"></span>Want
+        me to show you around?
+      </h2>
+      <ol>
+        <li>
+          <b>Pick a metric.</b> I’ll rank models by what matters to you, from knowledge cutoff to
+          hallucination rate.
+        </li>
+        <li>
+          <b>Follow the tracks.</b> Longer trails mean higher values. For hallucinations, look for
+          the shortest trail.
+        </li>
+        <li><b>Select an animal.</b> I’ll show you its measurements below the chart.</li>
+        <li><b>Compare models.</b> Search by name or switch charts to explore the results.</li>
+        <li>
+          <b>Open Data sources.</b> You’ll see where I got the numbers and when I checked them.
+        </li>
+      </ol>
+      <p class="small">
+        I check both sources whenever you open my desk and again after 8 AM local time.
+      </p>
+      <form method="dialog"><button class="primary" autofocus>Thanks, Pip!</button></form>
+    </dialog>
+    <dialog id="editor" aria-labelledby="editTitle">
+      <form id="editForm">
+        <h2 id="editTitle"></h2>
+        <div id="fields"></div>
+        <div class="actions">
+          <button class="primary">Save</button> <button type="button" id="cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="sheet" aria-labelledby="sheetTitle">
+      <h2 id="sheetTitle"></h2>
+      <p id="reason"></p>
+      <p id="details"></p>
+      <button class="primary" id="correct">Edit model</button>
+      <form method="dialog"><button autofocus>Back to local models</button></form>
+    </dialog>
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="openrouter.js"></script>
+    <script src="vectara.js"></script>
+    <script src="sources.js"></script>
+    <script src="rankings.js"></script>
+  </body>
+</html>
