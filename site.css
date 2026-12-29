@@ -103,3 +103,36 @@ footer {padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;gap:
 .forest-description h3 {font: 600 18px/1.35 Arial, sans-serif; letter-spacing: normal}
 .forest-description p {font-size: 15px; margin: 6px 0 10px}
 .forest-description a {font-weight: 700}
+
+.forest-animal {gap: 12px}
+.forest-animal .forest-portrait,
+.forest-animal img {
+  flex: 0 0 70px;
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
+  transform-origin: center 85%;
+}
+.forest-portrait {
+  background: #f7f2e4 url(forest-animals.png) var(--column, 0%) var(--row, 0%) / 300% 200% no-repeat;
+}
+.owl-portrait, .hedgehog-portrait {--column: 50%}
+.squirrel-portrait, .raccoon-portrait {--column: 100%}
+.beaver-portrait, .hedgehog-portrait, .raccoon-portrait {--row: 100%}
+.forest-stop[open] .forest-animal img {animation: pip-nod .48s ease both}
+.forest-stop[open] .fox-portrait {animation: fox-trot .56s ease both}
+.forest-stop[open] .owl-portrait {animation: owl-swoop .62s ease both}
+.forest-stop[open] .squirrel-portrait {animation: squirrel-hop .55s ease both}
+.forest-stop[open] .beaver-portrait {animation: beaver-thump .46s ease both}
+.forest-stop[open] .hedgehog-portrait {animation: hedgehog-curl .58s ease both}
+.forest-stop[open] .raccoon-portrait {animation: raccoon-peek .6s ease both}
+@keyframes pip-nod {40% {transform: rotate(7deg) translateY(3px)} 70% {transform: rotate(-3deg)}}
+@keyframes fox-trot {25% {transform: translate(4px,-4px) rotate(4deg)} 65% {transform: translate(8px,-3px) rotate(-4deg)}}
+@keyframes owl-swoop {40% {transform: translateY(-13px) rotate(-9deg) scaleX(1.05)} 72% {transform: translateY(-6px) rotate(5deg)}}
+@keyframes squirrel-hop {44% {transform: translateY(-15px) rotate(-5deg)} 78% {transform: scale(1.07,.93)}}
+@keyframes beaver-thump {38% {transform: rotate(-7deg)} 65% {transform: rotate(4deg) scale(1.05,.94)}}
+@keyframes hedgehog-curl {45% {transform: scale(.78,.72) rotate(-14deg)} 75% {transform: scale(1.05,1.04)}}
+@keyframes raccoon-peek {36% {transform: translateY(8px) rotate(-9deg) scale(.93)} 72% {transform: translateY(-3px) rotate(8deg)}}
+@media (prefers-reduced-motion: reduce) {
+  .forest-stop[open] .forest-animal > * {animation: none}
+}
